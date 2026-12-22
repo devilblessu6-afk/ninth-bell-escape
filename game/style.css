@@ -1,0 +1,33 @@
+/* The Ninth Bell — page frame. The whole room is drawn on the
+   canvas; this sheet only centres it on a dark page and keeps it
+   crisp at any window size. */
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #14100d;
+  overflow: hidden;
+}
+body {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(1100px 620px at 50% 38%, #2b2119 0%, #14100d 68%);
+}
+#game {
+  width: min(100vw, calc(100vh * 16 / 9));
+  height: min(100vh, calc(100vw * 9 / 16));
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+  touch-action: none;
+  cursor: default;
+}
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
